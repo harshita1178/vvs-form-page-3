@@ -1,0 +1,142 @@
+body{
+  margin:0;
+  font-family:sans-serif;
+  background:black;
+  color:white;
+}
+
+/* 🔐 Lock Screen */
+#lockScreen{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+  text-align:center;
+}
+
+.red-glow{
+  color:red;
+  text-shadow:0 0 10px red,0 0 30px red;
+}
+
+#errorMsg{
+  margin-top:10px;
+  color:red;
+}
+
+/* 🔄 Spinner */
+.spinner{
+  width:50px;
+  height:50px;
+  border:5px solid rgba(255,255,255,0.2);
+  border-top:5px solid red;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+  margin-top:20px;
+  display:none;
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg);}
+}
+
+/* 🔥 Startup */
+#startup{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:999;
+}
+
+#startup img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* 🌟 Top */
+.top-bar{
+  position:fixed;
+  top:10px;
+  width:100%;
+  text-align:center;
+}
+
+.glow{
+  text-shadow:0 0 10px cyan,0 0 30px cyan;
+}
+
+/* 📌 Center */
+.container{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* Inputs */
+input{
+  width:80%;
+  padding:12px;
+  margin:10px;
+  border-radius:10px;
+  border:none;
+}
+
+button{
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:cyan;
+}
+
+/* Loader dots */
+.loader{
+  display:none;
+}
+
+.loader div{
+  width:10px;
+  height:10px;
+  background:cyan;
+  margin:3px;
+  display:inline-block;
+  border-radius:50%;
+  animation:bounce 0.5s infinite alternate;
+}
+
+@keyframes bounce{
+  to{transform:translateY(-10px);}
+}
+
+/* Success */
+.success{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#111;
+  padding:20px;
+  border-radius:10px;
+}
+
+/* Slide Form */
+#formSection{
+  position:fixed;
+  bottom:-100%;
+  width:100%;
+  background:#111;
+  padding:20px;
+  transition:0.6s;
+}
+
+#formSection.active{
+  bottom:0;
+}
